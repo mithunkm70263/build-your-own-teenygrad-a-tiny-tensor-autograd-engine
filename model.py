@@ -16,8 +16,20 @@ def prod(shape):
         total *= i
     return total
 
-# Step 2 - argsort (not yet solved)
-# TODO: implement
+# Step 2 - argsort
+def argsort(values):
+    # TODO: Return the indices that would sort values in ascending order.
+    a = sorted(values)
+    temp = values.copy()
+    b = []
+    for i in range(len(values)):
+        if a[i] in temp:
+            idx = temp.index(a[i])
+            b.append(idx)
+            temp[idx]=None
+
+
+    return b
 
 # Step 3 - make_op_enums (not yet solved)
 # TODO: implement
