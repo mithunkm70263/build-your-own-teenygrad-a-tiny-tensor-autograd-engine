@@ -87,8 +87,33 @@ def rand(shape, seed=None):
     data  = rng.random(shape).astype(np.float32)
     return LazyBuffer(data)
 
-# Step 7 - lazybuffer_unary_e (not yet solved)
-# TODO: implement
+# Step 7 - lazybuffer_unary_e
+import numpy as np
+def e(self, op):
+    # TODO: apply a unary elementwise op (NEG, RELU, LOG, EXP, SQRT, SIGMOID)
+    a = op.name
+    x = self._np
+
+    if a=="NEG":
+        out =  -x
+    elif a=="RELU":
+        out =  np.maximum(x,0)
+    elif a == "LOG":
+        out =  np.log(x)
+    elif a == "EXP":
+        out = np.exp(x)
+    elif a == "SQRT":
+        out = np.sqrt(x)
+    elif a == "SIGMOID":
+        out = 1/(1+np.exp(-x))
+    else:
+        raise ValueError(f"Unknown unary op: {a}")
+    return LazyBuffer(out)
+
+
+
+
+LazyBuffer.e = e
 
 # Step 8 - lazybuffer_binary_e (not yet solved)
 # TODO: implement
@@ -105,8 +130,14 @@ def rand(shape, seed=None):
 # Step 12 - lazybuffer_permute (not yet solved)
 # TODO: implement
 
-# Step 13 - Function (not yet solved)
-# TODO: implement
+# Step 13 - Function
+class Function:
+    def __init__(self, *tensors):
+        # TODO: record needs_input_grad, requires_grad, and parents for backprop
+        flags = [t.requires_grad for t in tensors]
+        if any (f is True for f in flags): out=True
+        elif None in flags:                out=None
+        else:                              out = False
 
 # Step 14 - function_forward_backward_stubs (not yet solved)
 # TODO: implement

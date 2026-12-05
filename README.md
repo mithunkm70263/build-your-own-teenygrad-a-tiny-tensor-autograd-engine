@@ -16,13 +16,13 @@ python scaffold.py
 - [x] **4.** LazyBuffer
 - [x] **5.** lazybuffer_const
 - [x] **6.** rand
-- [ ] **7.** lazybuffer_unary_e
+- [x] **7.** lazybuffer_unary_e
 - [ ] **8.** lazybuffer_binary_e
 - [ ] **9.** lazybuffer_r
 - [ ] **10.** lazybuffer_reshape
 - [ ] **11.** lazybuffer_expand
 - [ ] **12.** lazybuffer_permute
-- [ ] **13.** Function
+- [x] **13.** Function
 - [ ] **14.** function_forward_backward_stubs
 - [ ] **15.** apply
 - [ ] **16.** Neg
