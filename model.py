@@ -175,9 +175,16 @@ class Function:
     def __init__(self, *tensors):
         # TODO: record needs_input_grad, requires_grad, and parents for backprop
         flags = [t.requires_grad for t in tensors]
-        if any (f is True for f in flags): out=True
-        elif None in flags:                out=None
-        else:                              out = False
+        if any (f is True for f in flags): 
+            out=True
+        elif None in flags:                
+            out=None
+        else:                              
+            out = False
+        self.needs_input_grad = flags
+        self.requires_grad = out
+        if self.requires_grad:
+            self.parents = tensors
 
 # Step 14 - function_forward_backward_stubs (not yet solved)
 # TODO: implement
