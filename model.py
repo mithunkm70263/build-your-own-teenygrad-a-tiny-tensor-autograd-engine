@@ -152,11 +152,21 @@ def reshape(self, new_shape):
     out = a.reshape(new_shape)
     return LazyBuffer(out)
 
-# Step 11 - lazybuffer_expand (not yet solved)
-# TODO: implement
+# Step 11 - lazybuffer_expand
+def expand(self, new_shape):
+    # TODO: broadcast this buffer's size-1 dims out to new_shape
+    new_shape = tuple(int(d) for d in new_shape)
+    a = self._np
+    b = np.broadcast_to(a, new_shape)
+    out = np.array(b)
+    return LazyBuffer(out)
 
-# Step 12 - lazybuffer_permute (not yet solved)
-# TODO: implement
+# Step 12 - lazybuffer_permute
+def permute(self, order):
+    # TODO: return a new LazyBuffer with axes reordered according to order
+    a = self._np
+    out = a.transpose(order)
+    LazyBuffer(out)
 
 # Step 13 - Function
 class Function:
