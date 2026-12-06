@@ -164,9 +164,11 @@ def expand(self, new_shape):
 # Step 12 - lazybuffer_permute
 def permute(self, order):
     # TODO: return a new LazyBuffer with axes reordered according to order
+    
+
     a = self._np
     out = a.transpose(order)
-    LazyBuffer(out)
+    return LazyBuffer(out)
 
 # Step 13 - Function
 class Function:
