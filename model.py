@@ -282,8 +282,20 @@ class Sqrt(Function):
         denom = lazybuffer_binary_e(two, BinaryOps.MUL, self.ret)
         return lazybuffer_binary_e(grad_output, BinaryOps.DIV, denom)
 
-# Step 21 - Sigmoid (not yet solved)
-# TODO: implement
+# Step 21 - Sigmoid
+UnaryOps, BinaryOps, _, _ = make_op_enums()
+class Sigmoid(Function):
+    def forward(self, x):
+        # TODO: return the elementwise logistic activation of LazyBuffer x
+        self.ret = x.e(UnaryOps.SIGMOID)
+        return self.ret
+
+    def backward(self, grad_output):
+        # TODO: return grad_output times the sigmoid derivative
+        one = LazyBuffer.const(1, self.ret._np.shape)
+        one_minus = lazybuffer_binary_e(one, BinaryOps.SUB, self.ret)
+        deriv = lazybuffer_binary_e(self.ret, BinaryOps.MUL, one_minus)
+        return lazybuffer_binary_e(deriv, BinaryOps.MUL, grad_output)
 
 # Step 22 - Add (not yet solved)
 # TODO: implement
